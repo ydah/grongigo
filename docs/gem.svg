@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>grongigo</title>
-  <path fill="#21a687" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#3bd892" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#187b77" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#29d196" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M25 34v-8h30v8 M40 26v28 M33 54h14" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>grongigo — A carved inscription compiled to C</title>
+  <path fill="#743E35" d="M25 12 69 5 89 24 80 85 26 95 10 64Z"/>
+  <path fill="#C7723C" d="M25 12 69 5 80 25 71 77 26 85 10 64Z"/>
+  <path stroke="#FFE2A1" stroke-width="6" fill="none" d="M51 20 27 41 47 71 65 47 35 25M27 54H65M57 31l10-10"/>
 </svg>
