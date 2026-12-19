@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | grongigo</title>
+  <meta name="description" content="Translate Grongi source code into C and explore the language through sample programs.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">grongigo</a>
+    <a href="https://github.com/ydah/grongigo">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#grongigo-conversion-rules">Grongigo Conversion Rules</a>
+<a href="#language-specification">Language Specification</a>
+<a href="#usage">Usage</a>
+<a href="#sample-programs">Sample Programs</a>
+<a href="#proper-nouns-untranslated-words">Proper Nouns (Untranslated Words)</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/grongigo#readme">grongigo README on main</a>. Check the <a href="https://rubygems.org/gems/grongigo">published version</a> for release availability.</p>
+<h2 id="grongigo-conversion-rules">Grongigo Conversion Rules</h2>
+<p>Grongigo is a language that converts Japanese consonants according to certain rules:</p>
+<table>
+<thead>
+<tr>
+<th>Japanese</th>
+<th>Grongigo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ア行</td>
+<td>ガ行</td>
+</tr>
+<tr>
+<td>カ行</td>
+<td>バ行</td>
+</tr>
+<tr>
+<td>サ行</td>
+<td>ガ行</td>
+</tr>
+<tr>
+<td>タ行</td>
+<td>ダ行</td>
+</tr>
+<tr>
+<td>ナ行</td>
+<td>バ行</td>
+</tr>
+<tr>
+<td>ハ行</td>
+<td>ザ行</td>
+</tr>
+<tr>
+<td>マ行</td>
+<td>ラ行</td>
+</tr>
+<tr>
+<td>ヤ行</td>
+<td>ジャ行</td>
+</tr>
+<tr>
+<td>ラ行</td>
+<td>サ行</td>
+</tr>
+<tr>
+<td>ワ</td>
+<td>パ</td>
+</tr>
+<tr>
+<td>ガ行</td>
+<td>ガ行</td>
+</tr>
+<tr>
+<td>ザ行</td>
+<td>ザ行</td>
+</tr>
+<tr>
+<td>ダ行</td>
+<td>ザ行</td>
+</tr>
+<tr>
+<td>バ行</td>
+<td>ダ行</td>
+</tr>
+<tr>
+<td>パ行</td>
+<td>マ行</td>
+</tr>
+</tbody>
+</table>
+<p>Special rules:</p>
+<ul>
+<li>Long vowels (ー) repeat the previous sound</li>
+<li>Geminate consonants (っ) repeat the following sound</li>
+<li>Particles: &quot;ga&quot; → &quot;gu&quot;, &quot;no&quot; → &quot;n&quot;, &quot;ha&quot; → &quot;pa&quot;, &quot;wo&quot; → &quot;zo&quot;</li>
+</ul>
+<h2 id="language-specification">Language Specification</h2>
+<h3>Type Keywords</h3>
+<table>
+<thead>
+<tr>
+<th>Grongigo</th>
+<th>C</th>
+<th>Japanese Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ゲギグウ</td>
+<td>int</td>
+<td>整数 (seisuu - integer)</td>
+</tr>
+<tr>
+<td>ロジ</td>
+<td>char</td>
+<td>文字 (moji - character)</td>
+</tr>
+<tr>
+<td>ズゾウ</td>
+<td>float</td>
+<td>浮動 (fudou - floating)</td>
+</tr>
+<tr>
+<td>ザダダス</td>
+<td>double</td>
+<td>不浮動 (fukufudou - double)</td>
+</tr>
+<tr>
+<td>バサ</td>
+<td>void</td>
+<td>空 (kara - empty)</td>
+</tr>
+<tr>
+<td>バゴ</td>
+<td>long</td>
+<td>長 (naga - long)</td>
+</tr>
+<tr>
+<td>ジジバギ</td>
+<td>short</td>
+<td>短い (mijikai - short)</td>
+</tr>
+<tr>
+<td>ブゾウ</td>
+<td>unsigned</td>
+<td>無符号 (mufugou - unsigned)</td>
+</tr>
+</tbody>
+</table>
+<h3>Control Structures</h3>
+<table>
+<thead>
+<tr>
+<th>Grongigo</th>
+<th>C</th>
+<th>Japanese Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ジョウベン</td>
+<td>if</td>
+<td>条件 (jouken - condition)</td>
+</tr>
+<tr>
+<td>ゾバ</td>
+<td>else</td>
+<td>他 (hoka - other)</td>
+</tr>
+<tr>
+<td>ガギザ</td>
+<td>while</td>
+<td>間 (aida - interval)</td>
+</tr>
+<tr>
+<td>ブシバゲギ</td>
+<td>for</td>
+<td>繰返し (kurikaeshi - repeat)</td>
+</tr>
+<tr>
+<td>ロゾス</td>
+<td>return</td>
+<td>戻す (modosu - return)</td>
+</tr>
+<tr>
+<td>ブゲス</td>
+<td>break</td>
+<td>抜ける (nukeru - exit)</td>
+</tr>
+<tr>
+<td>ヅヅゲス</td>
+<td>continue</td>
+<td>続ける (tsuzukeru - continue)</td>
+</tr>
+<tr>
+<td>ゲンダブ</td>
+<td>switch</td>
+<td>選択 (sentaku - selection)</td>
+</tr>
+<tr>
+<td>ダガギ</td>
+<td>case</td>
+<td>場合 (baai - case)</td>
+</tr>
+<tr>
+<td>ビデギ</td>
+<td>default</td>
+<td>既定 (kitei - default)</td>
+</tr>
+</tbody>
+</table>
+<h3>Built-in Keywords</h3>
+<table>
+<thead>
+<tr>
+<th>Grongigo</th>
+<th>C</th>
+<th>Japanese Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ジョウジ</td>
+<td>printf</td>
+<td>表示 (hyouji - display)</td>
+</tr>
+<tr>
+<td>ジョリドシ</td>
+<td>scanf</td>
+<td>読み取り (yomitori - read)</td>
+</tr>
+<tr>
+<td>グンモウ</td>
+<td>sizeof</td>
+<td>寸法 (sunpou - dimensions)</td>
+</tr>
+</tbody>
+</table>
+<h3>Literal Keywords</h3>
+<table>
+<thead>
+<tr>
+<th>Grongigo</th>
+<th>C</th>
+<th>Japanese Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ギン</td>
+<td>1</td>
+<td>真 (shin - true)</td>
+</tr>
+<tr>
+<td>ビゲ</td>
+<td>0</td>
+<td>偽 / にせ (nise - false)</td>
+</tr>
+<tr>
+<td>ルヂ</td>
+<td>NULL</td>
+<td>無値 (muchi - null value)</td>
+</tr>
+</tbody>
+</table>
+<h3>Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Grongigo</th>
+<th>C</th>
+<th>Japanese Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ダグ</td>
+<td>+</td>
+<td>足す (tasu - add)</td>
+</tr>
+<tr>
+<td>ジブ</td>
+<td>-</td>
+<td>引く (hiku - subtract)</td>
+</tr>
+<tr>
+<td>バゲス</td>
+<td>*</td>
+<td>掛ける (kakeru - multiply)</td>
+</tr>
+<tr>
+<td>パス</td>
+<td>/</td>
+<td>割る (waru - divide)</td>
+</tr>
+<tr>
+<td>ガラシ</td>
+<td>%</td>
+<td>余り (amari - remainder)</td>
+</tr>
+<tr>
+<td>ギセス</td>
+<td>=</td>
+<td>入れる (ireru - assign)</td>
+</tr>
+<tr>
+<td>ジドギギ</td>
+<td>==</td>
+<td>等しい (hitoshii - equal)</td>
+</tr>
+<tr>
+<td>ジドギグバギ</td>
+<td>!=</td>
+<td>等しくない (not equal)</td>
+</tr>
+<tr>
+<td>ギョウバシ</td>
+<td>&lt;</td>
+<td>小なり (shounari - less than)</td>
+</tr>
+<tr>
+<td>ザギバシ</td>
+<td>&gt;</td>
+<td>大なり (dainari - greater than)</td>
+</tr>
+<tr>
+<td>ギバ</td>
+<td>&lt;=</td>
+<td>以下 (ika - less or equal)</td>
+</tr>
+<tr>
+<td>ギジョウ</td>
+<td>&gt;=</td>
+<td>以上 (ijou - greater or equal)</td>
+</tr>
+<tr>
+<td>バヅ</td>
+<td>&amp;&amp;</td>
+<td>かつ (katsu - and)</td>
+</tr>
+<tr>
+<td>ラダパ</td>
+<td>||</td>
+<td>または (mataha - or)</td>
+</tr>
+<tr>
+<td>ジデギ</td>
+<td>!</td>
+<td>否定 (hitei - negation)</td>
+</tr>
+<tr>
+<td>ガンド</td>
+<td>&amp;</td>
+<td>アンド (and - bitwise and)</td>
+</tr>
+<tr>
+<td>ゴガ</td>
+<td>|</td>
+<td>オア (or - bitwise or)</td>
+</tr>
+<tr>
+<td>ダグダグ</td>
+<td>++</td>
+<td>足す足す (tasu tasu - increment)</td>
+</tr>
+<tr>
+<td>ジブジブ</td>
+<td>--</td>
+<td>引く引く (hiku hiku - decrement)</td>
+</tr>
+</tbody>
+</table>
+<h3>Numbers (Base-9)</h3>
+<p>The Gurongi tribe uses base-9, with numbers based on English numerals converted to Grongigo:</p>
+<table>
+<thead>
+<tr>
+<th>Decimal</th>
+<th>Base-9</th>
+<th>Grongigo</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>ゼゼソ</td>
+<td>zero</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>パパン</td>
+<td>one (wan)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>ドググ</td>
+<td>two</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>グシギ</td>
+<td>three</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>ズゴゴ</td>
+<td>four</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>ズガギ</td>
+<td>five</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>ギブグ</td>
+<td>six</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>ゲズン</td>
+<td>seven</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>ゲギド</td>
+<td>eight</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>バギン</td>
+<td>nine</td>
+</tr>
+</tbody>
+</table>
+<p>Compound number representation:</p>
+<ul>
+<li>Addition: ド (Example: バギンドパパン = 9 + 1 = 10)</li>
+<li>Multiplication: グ (Example: バギングバギン = 9 × 9 = 81)</li>
+</ul>
+<h3>Syntax Elements</h3>
+<table>
+<thead>
+<tr>
+<th>Grongigo</th>
+<th>Meaning</th>
+<th>Japanese Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ザジレ ... ゴパシ</td>
+<td>Block <code>{ ... }</code></td>
+<td>始め / 終わり</td>
+</tr>
+<tr>
+<td>パザ</td>
+<td>Function definition marker</td>
+<td>技</td>
+</tr>
+<tr>
+<td>ゴロ</td>
+<td>main function name</td>
+<td>主</td>
+</tr>
+<tr>
+<td>ジョウジ</td>
+<td>printf</td>
+<td>表示</td>
+</tr>
+<tr>
+<td>ジョリドシ</td>
+<td>scanf</td>
+<td>読み取り</td>
+</tr>
+<tr>
+<td>グンモウ</td>
+<td>sizeof</td>
+<td>寸法</td>
+</tr>
+<tr>
+<td>ジサビロジセヅ ... ドジロジセヅ</td>
+<td>String literal</td>
+<td>開き文字列 / 閉じ文字列</td>
+</tr>
+<tr>
+<td>ジサビジドロジ ... ドジジドロジ</td>
+<td>Character literal</td>
+<td>開き一文字 / 閉じ一文字</td>
+</tr>
+<tr>
+<td>ジサビバッボ ... ドジバッボ</td>
+<td>Parentheses</td>
+<td>開き括弧 / 閉じ括弧</td>
+</tr>
+<tr>
+<td>ジサビバブバッボ ... ドジバブバッボ</td>
+<td>Brackets</td>
+<td>開き角括弧 / 閉じ角括弧</td>
+</tr>
+<tr>
+<td>、</td>
+<td>Comma</td>
+<td>読点</td>
+</tr>
+<tr>
+<td>。</td>
+<td>Semicolon (optional)</td>
+<td>句点</td>
+</tr>
+<tr>
+<td>ゴゴ ...</td>
+<td>Line comment</td>
+<td>comment</td>
+</tr>
+<tr>
+<td>ゴビ ... ビゴ</td>
+<td>Block comment</td>
+<td>comment</td>
+</tr>
+</tbody>
+</table>
+<h2 id="usage">Usage</h2>
+<h3>Installation</h3>
+<pre><code class="language-bash">git clone &lt;repository&gt;
+cd grongigo
+</code></pre>
+<h3>Compilation</h3>
+<pre><code class="language-bash"># Convert Grongigo source to C
+bin/grongigo examples/hello.grg
+
+# Specify output file
+bin/grongigo -o output.c examples/hello.grg
+
+# Compile and run (requires gcc)
+bin/grongigo -r examples/fizzbuzz.grg
+</code></pre>
+<h3>Options</h3>
+<pre><code>-o, --output FILE    Specify output file name
+-v, --verbose        Verbose output
+-t, --tokens         Display token list
+-a, --ast            Display abstract syntax tree
+-r, --run            Run after compilation (requires gcc)
+-c, --convert TEXT   Convert Japanese text to Grongigo
+-n, --number NUM     Convert decimal number to base-9 Grongigo number
+-h, --help           Show help
+</code></pre>
+<h3>Japanese Conversion Utility</h3>
+<pre><code class="language-bash"># Convert Japanese to Grongigo
+bin/grongigo -c &quot;こんにちは&quot;
+# Output: ボンビヂザ
+
+# Convert number to base-9 Grongigo
+bin/grongigo -n 100
+# Output: 100 (decimal) = バギングバギンドバギングドググドパパン (Grongigo)
+</code></pre>
+<h2 id="sample-programs">Sample Programs</h2>
+<h3>Hello World</h3>
+<pre><code>パザ ゲギグウ ゴロ バサ
+ザジレ
+    ジョウジ ジサビバッボジサビロジセヅリントンボドバゼ\nドジロジセヅドジバッボ
+    ロゾス ゼゼソ
+ゴパシ
+</code></pre>
+<h3>FizzBuzz</h3>
+<pre><code>パザ ゲギグウ ゴロ バサ
+ザジレ
+    ゲギグウ ギ ギセス パパン
+
+    ガギザ ギ ギバ バギングバギン
+    ザジレ
+        ジョウベン ギ ガラシ バギンドギブグ ジドギギ ゼゼソ
+        ザジレ
+            ジョウジ ジサビバッボジサビロジセヅFizzBuzz\nドジロジセヅドジバッボ
+        ゴパシ
+        ゾバ ジョウベン ギ ガラシ グシギ ジドギギ ゼゼソ
+        ザジレ
+            ジョウジ ジサビバッボジサビロジセヅFizz\nドジロジセヅドジバッボ
+        ゴパシ
+        ゾバ ジョウベン ギ ガラシ ズガギ ジドギギ ゼゼソ
+        ザジレ
+            ジョウジ ジサビバッボジサビロジセヅBuzz\nドジロジセヅドジバッボ
+        ゴパシ
+        ゾバ
+        ザジレ
+            ジョウジ ジサビバッボジサビロジセヅ%d\nドジロジセヅ、 ギ ドジバッボ
+        ゴパシ
+
+        ギ ギセス ギ ダグ パパン
+    ゴパシ
+
+    ロゾス ゼゼソ
+ゴパシ
+</code></pre>
+<h2 id="proper-nouns-untranslated-words">Proper Nouns (Untranslated Words)</h2>
+<p>The following are unique Grongigo expressions that are not converted:</p>
+<ul>
+<li>クウガ (Kuuga): Ancient warrior adversary</li>
+<li>リント (Linto): Humans (hunting targets)</li>
+<li>ゲゲル (Gegeru): Murder game</li>
+<li>グロンギ (Gurongi): Tribe name</li>
+<li>グセパ (Gusepa): Bracelet that records Gegeru victims</li>
+<li>バグンダダ (Bagundada): Counter (abacus-like tool)</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/grongigo">RubyGems</a>
+  <a href="https://github.com/ydah/grongigo#readme">README</a>
+  <a href="https://github.com/ydah/grongigo/issues">Issues</a>
+</footer>
+</body>
+</html>

@@ -1,24 +1,17 @@
-<div align="center">
-
-# Grongigo
+<h1 align="center">
+  <a href="https://ydah.github.io/grongigo/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  grongigo
+</h1>
 
 <p align="center">
   <a href="https://rubygems.org/gems/grongigo"><img src="https://img.shields.io/gem/v/grongigo?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/grongigo"><img src="https://img.shields.io/gem/dt/grongigo?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="grongigo.gemspec"><img src="https://img.shields.io/badge/Ruby-3.0%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.0.0"></a>
-  <a href="https://rubygems.org/gems/grongigo"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+  <a href="https://rubygems.org/gems/grongigo"><img src="https://img.shields.io/gem/dt/grongigo?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/grongigo/issues"><img src="https://img.shields.io/github/issues/ydah/grongigo?style=flat-square&amp;label=issues" alt="Open issues"></a>
-  <a href="https://github.com/ydah/grongigo/commits/main"><img src="https://img.shields.io/github/last-commit/ydah/grongigo/main?style=flat-square&amp;label=last+commit" alt="Last commit"></a>
+  <a href="https://ydah.github.io/grongigo/">Website</a> · <a href="https://ydah.github.io/grongigo/reference/">Reference Guide</a> · <a href="#usage">Usage</a>
 </p>
-
-<p align="center">
-  <a href="#usage">Usage</a> · <a href="#license">License</a>
-</p>
-
-</div>
 
 A programming language compiler using "Grongi language," the language of the Gurongi tribe from Kamen Rider Kuuga (Masked Rider Kuuga).
 
